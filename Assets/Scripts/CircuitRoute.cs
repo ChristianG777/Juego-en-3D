@@ -42,6 +42,24 @@ public class CircuitRoute : MonoBehaviour
         return false;
     }
 
+    public bool CrossedGate(int gate, Vector3 previous, Vector3 current)
+    {
+        if (centerline == null || centerline.Length < 4)
+            return false;
+
+        int index = centerline.Length * gate / 4;
+        Vector3 point = centerline[index];
+        Vector3 forward = (centerline[(index + 1) % centerline.Length] - point).normalized;
+        float before = Vector3.Dot(previous - point, forward);
+        float after = Vector3.Dot(current - point, forward);
+        if (before >= 0f || after < 0f)
+            return false;
+
+        Vector3 crossing = Vector3.Lerp(previous, current, -before / (after - before));
+        float lateral = Vector3.Dot(crossing - point, Vector3.Cross(Vector3.up, forward));
+        return Mathf.Abs(lateral) <= 7f;
+    }
+
     private bool TryProject(Vector3 position, out Vector3 nearest, out int segment)
     {
         nearest = new Vector3(position.x, 0f, position.z);

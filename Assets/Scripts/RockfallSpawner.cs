@@ -101,6 +101,7 @@ public class RockfallSpawner : MonoBehaviour
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         body.angularVelocity = Random.onUnitSphere * 1.3f;
+        rock.AddComponent<RockfallAudio>();
         Destroy(rock, 8f);
 
         var rockCollider = rock.GetComponentInChildren<Collider>();
