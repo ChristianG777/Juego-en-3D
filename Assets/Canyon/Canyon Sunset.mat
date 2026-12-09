@@ -29,7 +29,7 @@ Material:
     - _Horizon: {r: 1, g: 0.65, b: 0.39999998, a: 1}
     - _MidSky: {r: 0.61, g: 0.33999997, b: 0.4699999, a: 1}
     - _Sun: {r: 1, g: 0.86, b: 0.61, a: 1}
-    - _SunDirection: {r: -0.17, g: 0.23, b: 1, a: 0}
+    - _SunDirection: {r: -0.83, g: 0.24, b: -0.16, a: 0}
     - _Zenith: {r: 0.19999996, g: 0.23999995, b: 0.39999998, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
